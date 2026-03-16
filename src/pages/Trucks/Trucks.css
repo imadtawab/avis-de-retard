@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.Trucks {
+  min-height: 100vh;
+  background: #f5f5f0;
+  padding: 40px 48px;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+.Trucks .page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.Trucks .page-title em { color: #2563eb; font-style: normal; }
+
+/* ── Grid ── */
+.Trucks .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+/* ── Card ── */
+.Trucks .truck-card {
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s, transform 0.2s;
+  animation: fadeUp 0.3s ease both;
+}
+
+.Trucks .truck-card:nth-child(1) { animation-delay: 0.04s; }
+.Trucks .truck-card:nth-child(2) { animation-delay: 0.09s; }
+.Trucks .truck-card:nth-child(3) { animation-delay: 0.14s; }
+.Trucks .truck-card:nth-child(n+4) { animation-delay: 0.18s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.Trucks .truck-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+  transform: translateY(-2px);
+}
+
+/* ── Card header ── */
+.Trucks .card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.Trucks .card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.Trucks .card-matricule {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 0.01em;
+}
+
+.Trucks .card-ref {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #a0a0a0;
+  letter-spacing: 0.04em;
+}
+
+/* ── Send button (badge style) ── */
+.Trucks .send-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #dbeafe;
+  background: #eff6ff;
+  color: #2563eb;
+  cursor: pointer;
+  transition: background 0.13s, border-color 0.13s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.Trucks .send-badge:hover {
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+
+/* ── Clients section ── */
+.Trucks .clients-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.Trucks .clients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.Trucks .client-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  background: #fafaf7;
+  border: 1px solid #f0ede8;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #3a3a3a;
+  transition: background 0.12s;
+}
+
+.Trucks .client-row:hover { background: #f0f5ff; }
+
+.Trucks .client-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.Trucks .client-row:hover .client-dot { opacity: 1; }
+
+.Trucks .empty-card {
+  font-size: 0.82rem;
+  color: #a0a0a0;
+  text-align: center;
+  padding: 16px 0 4px;
+}
+
+/* @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.Trucks {
+  min-height: 100vh;
+  background-color: #0f1117;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+  padding: 48px 40px;
+  font-family: 'Barlow Condensed', sans-serif;
+  color: #e8e8e0;
+}
+
+.Trucks h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #f0ede6;
+  margin-bottom: 48px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.Trucks h1::before {
+  content: '// ';
+  color: #f5a623;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  vertical-align: middle;
+}
+
+.Trucks h1::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #f5a623, transparent);
+  margin-top: 10px;
+} */
+
+/* ── Grid ── */
+/* .Trucks .main-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+} */
+
+/* ── Card ── */
+/* .Trucks .box {
+  background: #161b24;
+  border: 1px solid #252b36;
+  border-top: 3px solid #f5a623;
+  padding: 28px;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: fadeUp 0.4s ease both;
+}
+
+.Trucks .box:nth-child(1) { animation-delay: 0.05s; }
+.Trucks .box:nth-child(2) { animation-delay: 0.12s; }
+.Trucks .box:nth-child(3) { animation-delay: 0.19s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,166,35,0.25);
+} */
+
+/* ── Card header ── */
+/* .Trucks .box h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f0ede6;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #252b36;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+} */
+
+/* ── "send" badge ── */
+/* .Trucks .box h3 span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f5a623;
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.Trucks .box h3 span:hover {
+  background: #f5a623;
+  color: #0f1117;
+} */
+
+/* ── "Les clients" label ── */
+/* .Trucks .box > p {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #555;
+  margin-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+} */
+
+/* ── Client rows ── */
+/* .Trucks .clients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clients-list span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #b0aaa0;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid #1e2330;
+  transition: background 0.15s, color 0.15s;
+  cursor: default;
+}
+
+.Trucks .clients-list span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #2a3040;
+  border: 1px solid #353d50;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.Trucks .clients-list span:hover {
+  background: rgba(245,166,35,0.05);
+  color: #f0ede6;
+}
+
+.Trucks .clients-list span:hover::before {
+  background: #f5a623;
+  border-color: #f5a623;
+} */

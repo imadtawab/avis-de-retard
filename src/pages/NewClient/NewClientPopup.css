@@ -1,0 +1,68 @@
+.NewClientPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Wrapper pour positionner le × ── */
+.NewClientPopup .popup-inner {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: panelUp 0.25s ease both;
+}
+
+@keyframes panelUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Bouton fermer ── */
+.NewClientPopup .popup-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
+  background: #f0ede8;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #6b6b6b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+}
+
+.NewClientPopup .popup-close-btn:hover {
+  background: #e0dbd4;
+  color: #1a1a1a;
+}
+
+/* ── NewClient à l'intérieur du popup ── */
+.NewClientPopup .NewClient {
+  min-height: auto;
+  padding: 32px 36px 36px;
+  border-radius: 16px;
+  border: 1px solid #e8e4de;
+  background: #f5f5f0;
+}

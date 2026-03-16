@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.NewTruck {
+  min-height: 100vh;
+  background: #f5f5f0;
+  padding: 40px 48px;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+.NewTruck .page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.NewTruck .page-title em {
+  color: #2563eb;
+  font-style: normal;
+}
+
+/* ── Panel ── */
+.NewTruck .panel {
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  max-width: 700px;
+  padding: 36px 40px;
+  animation: fadeUp 0.28s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.NewTruck form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Field ── */
+.NewTruck .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.NewTruck .field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6b6b6b;
+}
+
+.NewTruck .field input[type="text"] {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.NewTruck .field input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.NewTruck .field input::placeholder { color: #b0b0b0; }
+
+/* ── Tag input ── */
+.NewTruck .tag-input {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 42px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  cursor: text;
+}
+
+.NewTruck .tag-input:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.NewTruck .tag-input input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  padding: 2px 4px;
+  min-width: 140px;
+  flex: 1;
+}
+
+.NewTruck .tag-input input::placeholder { color: #b0b0b0; }
+
+/* ── Client tag pill ── */
+.NewTruck .client-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+}
+
+.NewTruck .client-tag:hover { background: #bfdbfe; }
+
+.NewTruck .client-tag .remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  background: rgba(37,99,235,0.15);
+  cursor: pointer;
+  transition: background 0.12s;
+  line-height: 1;
+}
+
+.NewTruck .client-tag .remove:hover { background: rgba(37,99,235,0.35); }
+
+/* ── Dropdown ── */
+.NewTruck .dropdown-wrapper {
+  position: relative;
+}
+
+.NewTruck .dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  z-index: 50;
+  overflow: hidden;
+  animation: dropIn 0.12s ease both;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.NewTruck .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  border-bottom: 1px solid #f0ede8;
+  transition: background 0.1s;
+}
+
+.NewTruck .dropdown-item:last-child { border-bottom: none; }
+.NewTruck .dropdown-item:hover { background: #fafaf7; }
+
+.NewTruck .dropdown-item--new { color: #6b6b6b; }
+.NewTruck .dropdown-item--new strong { color: #2563eb; }
+
+.NewTruck .checkbox-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid #d4cfc8;
+  background: #f0ede8;
+  flex-shrink: 0;
+}
+
+.NewTruck .checkbox-dot.new {
+  border: 1px dashed #2563eb;
+  background: transparent;
+}
+
+/* ── Divider ── */
+.NewTruck .divider {
+  border: none;
+  border-top: 1px solid #f0ede8;
+  margin: 4px 0;
+}
+
+/* ── Actions ── */
+.NewTruck .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.NewTruck .btn-primary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.NewTruck .btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37,99,235,0.22);
+}
+
+.NewTruck .btn-primary:active { transform: translateY(0); }
+
+/* ── Toast ── */
+.NewTruck .toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: fadeUp 0.2s ease both;
+}
+
+.NewTruck .error-msg {
+  color: #dc2626;
+  font-size: 0.8rem;
+  margin-top: -8px;
+}
+
+/* @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap'); */
+
+/* ── Page ── */
+/* .NewTruck {
+  min-height: 100vh;
+  background-color: #0f1117;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+  padding: 48px 40px;
+  font-family: 'Barlow Condensed', sans-serif;
+  color: #e8e8e0;
+} */
+
+/* ── Title ── */
+/* .NewTruck h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #f0ede6;
+  display: inline-block;
+  margin-bottom: 48px;
+}
+
+.NewTruck h1::before {
+  content: '// ';
+  color: #f5a623;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  vertical-align: middle;
+}
+
+.NewTruck h1::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #f5a623, transparent);
+  margin-top: 10px;
+} */
+
+/* ── Panel ── */
+/* .NewTruck .main-content {
+  background: #161b24;
+  border: 1px solid #252b36;
+  border-top: 3px solid #f5a623;
+  padding: 36px 40px 40px;
+  max-width: 580px;
+  animation: fadeUp 0.3s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+} */
+
+/* ── Form ── */
+/* .NewTruck form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+} */
+
+/* ── Field box ── */
+/* .NewTruck .box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.NewTruck .box label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #555;
+}
+
+.NewTruck .box input[type="text"] {
+  background: #0f1117;
+  border: 1px solid #252b36;
+  border-left: 2px solid #f5a623;
+  color: #e8e8e0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.NewTruck .box input[type="text"]:focus {
+  border-color: rgba(245,166,35,0.5);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.07);
+} */
+
+/* ── Client tag container ── */
+/* .NewTruck .input-box {
+  background: #0f1117;
+  border: 1px solid #252b36;
+  border-left: 2px solid #f5a623;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.NewTruck .input-box:focus-within {
+  border-color: rgba(245,166,35,0.5);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.07);
+} */
+
+/* ── Client tags ── */
+/* .NewTruck .input-box span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #f5a623;
+  background: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.25);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.NewTruck .input-box span:hover {
+  background: rgba(245,166,35,0.15);
+}
+
+.NewTruck .input-box span::after {
+  content: '×';
+  font-size: 0.8rem;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.NewTruck .input-box span:hover::after {
+  color: #f5a623;
+} */
+
+/* ── Inline client input ── */
+/* .NewTruck .input-box input[type="text"] {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #e8e8e0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  padding: 2px 4px;
+  min-width: 160px;
+  flex: 1;
+  box-shadow: none;
+} */
+
+/* ── Submit ── */
+/* .NewTruck button[type="button"] {
+  align-self: flex-end;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0f1117;
+  background: #f5a623;
+  border: none;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.NewTruck button[type="submit"]:hover {
+  background: #ffb83f;
+  transform: translateY(-1px);
+}
+
+.NewTruck button[type="submit"]:active {
+  transform: translateY(0);
+} */
+
+/* ── Dropdown list ── */
+/* .NewTruck .clients-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #0f1117;
+  border: 1px solid #252b36;
+  border-top: none;
+  z-index: 50;
+  animation: fadeUp 0.15s ease both;
+}
+
+.NewTruck .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #b0aaa0;
+  cursor: pointer;
+  border-bottom: 1px solid #1a1f2a;
+  transition: background 0.12s, color 0.12s;
+}
+
+.NewTruck .dropdown-item:last-child { border-bottom: none; }
+
+.NewTruck .dropdown-item:hover {
+  background: rgba(245,166,35,0.05);
+  color: #f0ede6;
+} */
+
+/* ── "Ajouter" row ── */
+/* .NewTruck .dropdown-item--new {
+  color: #555;
+  font-weight: 400;
+}
+
+.NewTruck .dropdown-item--new:hover {
+  color: #f5a623;
+}
+
+.NewTruck .dropdown-item--new strong {
+  color: #f5a623;
+  font-weight: 600;
+} */
+
+/* ── Checkbox dot ── */
+/* .NewTruck .checkbox {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #353d50;
+  background: #2a3040;
+  flex-shrink: 0;
+}
+
+.NewTruck .checkbox.new {
+  background: transparent;
+  border: 1px dashed #f5a623;
+} */

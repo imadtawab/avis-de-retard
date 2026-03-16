@@ -1,0 +1,660 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.SendEmail {
+  min-height: 100vh;
+  background: #f5f5f0;
+  padding: 40px 48px;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+/* ── Header ── */
+.SendEmail .page-header {
+  margin-bottom: 28px;
+}
+
+.SendEmail .page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.SendEmail .page-title em { color: #2563eb; font-style: normal; }
+
+.SendEmail .page-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #a0a0a0;
+  margin-top: 5px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Two-column grid ── */
+.SendEmail .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Panels ── */
+.SendEmail .col-left,
+.SendEmail .col-right {
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeUp 0.28s ease both;
+}
+
+.SendEmail .col-right { animation-delay: 0.07s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Field ── */
+.SendEmail .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.SendEmail .field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6b6b6b;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.SendEmail .badge {
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Inputs ── */
+.SendEmail .field input[type="text"],
+.SendEmail .field textarea {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical;
+}
+
+.SendEmail .field textarea { min-height: 160px; }
+
+.SendEmail .field input[type="text"]:focus,
+.SendEmail .field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.SendEmail .field input::placeholder,
+.SendEmail .field textarea::placeholder { color: #b0b0b0; }
+
+/* ── Drop zone ── */
+.SendEmail .drop-zone {
+  background: #fafaf7;
+  border: 1.5px dashed #d4cfc8;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.SendEmail .drop-zone:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.SendEmail .drop-icon {
+  font-size: 1.4rem;
+  color: #2563eb;
+}
+
+.SendEmail .drop-text {
+  font-size: 0.8rem;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.SendEmail .drop-text u {
+  color: #2563eb;
+  text-decoration: none;
+  border-bottom: 1px solid #2563eb;
+  cursor: pointer;
+}
+
+/* ── Files list ── */
+.SendEmail .files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.SendEmail .file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.SendEmail .file-icon { color: #2563eb; font-size: 0.75rem; }
+
+.SendEmail .file-name {
+  flex: 1;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #6b6b6b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.SendEmail .file-size {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: #a0a0a0;
+  white-space: nowrap;
+}
+
+.SendEmail .file-remove {
+  background: none;
+  border: none;
+  color: #c0b8b0;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.12s;
+}
+
+.SendEmail .file-remove:hover { color: #dc2626; }
+
+/* ── Tag input (remorques) ── */
+.SendEmail .tag-input {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 42px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.SendEmail .tag-input:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.SendEmail .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: 'DM Mono', monospace;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s;
+  white-space: nowrap;
+}
+
+.SendEmail .tag:hover { background: #bfdbfe; }
+
+.SendEmail .tag-input input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  padding: 2px 4px;
+  min-width: 110px;
+  flex: 1;
+}
+
+/* ── Dropdown ── */
+.SendEmail .dropdown-wrapper {
+  position: relative;
+}
+
+.SendEmail .dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.09);
+  z-index: 50;
+  overflow: hidden;
+  animation: dropIn 0.12s ease both;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.SendEmail .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  border-bottom: 1px solid #f0ede8;
+  transition: background 0.1s;
+}
+
+.SendEmail .dropdown-item:last-child { border-bottom: none; }
+.SendEmail .dropdown-item:hover { background: #fafaf7; }
+
+.SendEmail .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4cfc8;
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+
+.SendEmail .dropdown-item:hover .dot { background: #2563eb; }
+
+.SendEmail .truck-mat {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #2563eb;
+  letter-spacing: 0.04em;
+}
+
+.SendEmail .truck-ref {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6b6b6b;
+  flex: 1;
+}
+
+.SendEmail .truck-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: #a0a0a0;
+  white-space: nowrap;
+}
+
+/* ── Recipients recap ── */
+.SendEmail .clients-recap {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  min-height: 80px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.SendEmail .clients-recap::-webkit-scrollbar { width: 4px; }
+.SendEmail .clients-recap::-webkit-scrollbar-thumb { background: #e0dbd4; border-radius: 2px; }
+
+.SendEmail .empty-state {
+  font-size: 0.78rem;
+  color: #b0b0b0;
+  text-align: center;
+  padding: 24px;
+}
+
+.SendEmail .client-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #3a3a3a;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.SendEmail .client-row:last-child { border-bottom: none; }
+
+.SendEmail .client-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2563eb;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+/* ── Send button ── */
+.SendEmail .send-btn {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.SendEmail .send-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+}
+
+.SendEmail .send-btn:active { transform: translateY(0); }
+
+.SendEmail .send-btn.sent {
+  background: #16a34a;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .SendEmail .form-grid { grid-template-columns: 1fr; }
+  .SendEmail { padding: 24px 20px; }
+}
+
+/* ══════════════════════════════════════
+   PROGRESS OVERLAY
+══════════════════════════════════════ */
+.SendEmail .progress-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.SendEmail .progress-panel {
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: panelUp 0.25s ease both;
+}
+
+@keyframes panelUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.SendEmail .progress-title {
+  padding: 20px 28px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.SendEmail .progress-title.done    { color: #16a34a; }
+.SendEmail .progress-title.errored { color: #dc2626; }
+
+/* ── Circles ── */
+.SendEmail .progress-circles {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.SendEmail .circle-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.SendEmail .circle-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.SendEmail .circle-bg {
+  fill: none;
+  stroke: #f0ede8;
+  stroke-width: 6;
+}
+
+.SendEmail .circle-fill {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: butt;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.SendEmail .circle-fill.trucks  { stroke: #2563eb; }
+.SendEmail .circle-fill.clients { stroke: #7c3aed; }
+.SendEmail .circle-fill.finished { stroke: #16a34a; }
+
+.SendEmail .circle-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.SendEmail .circle-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+.SendEmail .circle-total { font-size: 0.85rem; color: #b0b0b0; font-weight: 400; }
+
+.SendEmail .circle-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a0a0a0;
+}
+
+/* ── Log ── */
+.SendEmail .progress-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.SendEmail .progress-log::-webkit-scrollbar { width: 4px; }
+.SendEmail .progress-log::-webkit-scrollbar-thumb { background: #e0dbd4; border-radius: 2px; }
+
+.SendEmail .log-section { margin-bottom: 4px; }
+
+.SendEmail .log-truck-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+
+.SendEmail .log-truck-header.done   { background: #f0fdf4; }
+.SendEmail .log-truck-header.active { background: #eff6ff; }
+
+.SendEmail .log-check {
+  font-size: 0.7rem;
+  color: #16a34a;
+  font-family: 'DM Mono', monospace;
+  flex-shrink: 0;
+}
+
+.SendEmail .log-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #bfdbfe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.SendEmail .log-mat {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #2563eb;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.SendEmail .log-ref {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b6b6b;
+  flex: 1;
+}
+
+/* ── Client rows in log ── */
+.SendEmail .log-clients {
+  padding: 4px 20px 8px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.SendEmail .log-client {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+}
+
+.SendEmail .log-client.done    { background: #f0fdf4; }
+.SendEmail .log-client.sending { background: #eff6ff; }
+.SendEmail .log-client.skipped { background: #fafaf7; opacity: 0.6; }
+
+.SendEmail .log-client-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+.SendEmail .log-client-dot.skip { background: #d1d5db; }
+
+.SendEmail .log-spinner-sm {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #bfdbfe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.SendEmail .log-client-name {
+  font-weight: 500;
+  color: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.SendEmail .log-client-email {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: #a0a0a0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Close button ── */
+.SendEmail .progress-close {
+  margin: 0 20px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  background: #16a34a;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.SendEmail .progress-close:hover { background: #15803d; }
+
+.SendEmail .form-error {
+  color: #dc2626;
+  font-size: 0.8rem;
+}

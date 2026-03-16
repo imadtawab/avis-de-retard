@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.NewClient {
+  min-height: 100vh;
+  background: #f5f5f0;
+  padding: 40px 48px;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+.NewClient .page-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.NewClient .page-title em {
+  color: #2563eb;
+  font-style: normal;
+}
+
+/* ── Panel ── */
+.NewClient .panel {
+  background: #fff;
+  border: 1px solid #e8e4de;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  max-width: 700px;
+  padding: 36px 40px;
+  animation: fadeUp 0.28s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.NewClient form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Field ── */
+.NewClient .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.NewClient .field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6b6b6b;
+}
+
+.NewClient .field input[type="text"] {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.NewClient .field input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.NewClient .field input::placeholder { color: #b0b0b0; }
+
+/* ── Tag input ── */
+.NewClient .tag-input {
+  background: #fafaf7;
+  border: 1px solid #e8e4de;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 42px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  cursor: text;
+}
+
+.NewClient .tag-input:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+  background: #fff;
+}
+
+.NewClient .tag-input input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #1a1a1a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  padding: 2px 4px;
+  min-width: 140px;
+  flex: 1;
+}
+
+.NewClient .tag-input input::placeholder { color: #b0b0b0; }
+
+.NewClient .email-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 0.73rem;
+  font-weight: 500;
+  font-family: 'DM Mono', monospace;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.NewClient .email-tag .remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  background: rgba(37,99,235,0.15);
+  cursor: pointer;
+  transition: background 0.12s;
+  line-height: 1;
+}
+
+.NewClient .email-tag .remove:hover { background: rgba(37,99,235,0.35); }
+
+.NewClient .hint {
+  font-size: 0.72rem;
+  color: #a0a0a0;
+}
+
+.NewClient .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.NewClient .btn-primary {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.NewClient .btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37,99,235,0.22);
+}
+
+.NewClient .btn-primary:active { transform: translateY(0); }
+
+.NewClient .toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: fadeUp 0.2s ease both;
+}

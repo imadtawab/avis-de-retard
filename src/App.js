@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header/Header";
+import NewClient from "./pages/NewClient/NewClient";
+import NewTruck from "./pages/NewTruck/NewTruck";
+import SendEmail from "./pages/SendEmail/SendEmail";
+import Trucks from "./pages/Trucks/Trucks";
+// Routes and Route should come from react-router-dom
+import { Routes, Route } from "react-router-dom";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />
+      <main className="main-container">
+        <Routes>
+          <Route index element={<Trucks />} />
+          <Route path="new-client" element={<NewClient />} />
+          <Route path="new-truck" element={<NewTruck />} />
+          <Route path="send-email" element={<SendEmail />} />
+        </Routes>
+      </main>
+    </>
   );
 }
 
